@@ -1,8 +1,12 @@
+[![make.fun · stocks-race-24h-20261202-0400](https://make.fun/badge/stocks-race-24h-20261202-0400.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
+[![rank](https://make.fun/badge/stocks-race-24h-20261202-0400/DLiiMaGaming/stocks-race-20261202/rank.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
+[![reward](https://make.fun/badge/stocks-race-24h-20261202-0400/DLiiMaGaming/stocks-race-20261202/reward.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
+
 # Session Rider — stocks-race-24h-20261202-0400
 
 Two-tier long-only bot racing four tokenized US stocks (NVDAX, QQQX, SPYX,
 TSLAX) on 1-minute Solana DEX bars, $1,000 paper, for make.fun's
-"Race a tokenized stock trading bot live for 24 hours" ($100 pot).
+["Race a tokenized stock trading bot live for 24 hours"](https://make.fun/bounty/stocks-race-24h-20261202-0400) ($100 pot).
 
 ## Idea
 
