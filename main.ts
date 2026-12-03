@@ -13,12 +13,12 @@
 // Two tiers, long only, $1,000 paper:
 //   T (trend, NVDAX/TSLAX only): 30-bar return >= 1.2x the expanding
 //     std of 30-bar returns, uptick, one entry per symbol per window,
-//     $450. Exit: +500 bps, 120 bps trailing from the peak close,
+//     $450. Exit: +450 bps, 120 bps trailing from the peak close,
 //     60-bar return <= -80 bps, 400-bar hold cap, or 21:00 UTC.
 //   D (dip, all four): 10-bar drop <= -1.6x the expanding 1m sigma,
 //     uptick, $300, one $200 scale-in if it falls a further 30 bps.
 //     Exit: sell half at +60 bps (all if under $25 would remain),
-//     all at +130 bps, stop -100 bps, 35 bps trailing once +15 bps,
+//     all at +130 bps, stop -100 bps, 50 bps trailing once +15 bps,
 //     90-bar hold cap.
 // Volatility is estimated causally (expanding Welford over the closes
 // seen so far), so the bot never peeks at bars it has not been sent.
@@ -26,6 +26,14 @@
 // cost basis, which carries the buy fee). All signals are float64 on
 // the closes; all money is integer micro-USDC. No clock, no network,
 // no randomness: the same bars give the same orders, run after run.
+//
+// v2 (Dec 3): trend TP 500 -> 450 bps and dip trailing 35 -> 50 bps.
+// The morning trend run peaks then fades, so a 450 bps TP banks the top
+// instead of trailing down (NVDAX trend: +444 bps at TP vs +332 bps on
+// the trail in v1); the wider dip trail lets bounces run a little
+// further. Sweep: full +$24.61 (H1 +$23.22 / H2 +$1.79), DD 0.50%,
+// 2x-fee stress +$18.42 — vs v1 +$18.92 / +$18.17 / +$1.15, DD 1.02%,
+// 2x-fee +$13.15. Neighbourhood stable (TP 440-460, trail 50-60).
 
 import { runBars, type BarsState, type Batch, type Fill, type OrderInput } from './vendor/makefun-bars.ts';
 
@@ -36,7 +44,7 @@ const MICRO = 1_000_000n; // micro-USDC per USDC
 // Trend tier.
 const T_ENTRY_Z = 1.2;
 const T_SIZE = 450n * MICRO;
-const T_TP_BPS = 500;
+const T_TP_BPS = 450;
 const T_TRAIL_BPS = 120;
 const T_EXIT_R60_BPS = -80;
 const T_MAX_HOLD = 400;
@@ -56,7 +64,7 @@ const D_MIN_REMAIN = 25n * MICRO;
 const D_TP2_BPS = 130;
 const D_SL_BPS = 100;
 const D_TRAIL_ARM_BPS = 15;
-const D_TRAIL_BPS = 35;
+const D_TRAIL_BPS = 50;
 const D_MAX_HOLD = 90;
 const D_H0 = 8;
 const D_H1 = 20;
